@@ -1,19 +1,22 @@
 # Parse ve Doğrulama Araçları
 
-## Boru hattı (pipeline)
+## parse_sas.py
+
+`Sas.pdf` (TÜSKA SAS Hastane Seti v4.0/2025) → `data/standartlar/sas-hastane-v4.json`
 
 ```
-data/kaynak/*.pdf
-   │  1. metin çıkarımı (pdfplumber / pymupdf — PDF metin katmanına göre seçilir)
-   ▼
-ara ham metin
-   │  2. yapısal ayrıştırma (boyut/bölüm/standart/ölçüt kodlarına göre)
-   ▼
-data/standartlar/*.json  (şema: data/standartlar/schema.json)
-   │  3. doğrulama
-   ▼
-doğrulama raporu
+pip install pymupdf
+python3 scripts/parse_sas.py
 ```
+
+Çıktı: 8 boyut, 31 bölüm, 87 standart, 395 ölçüt; her ölçüte "Standart
+Gereklilikleri" uygulama rehberi bağlı.
+
+Kitapta standartlar iki kez basılıdır (özet liste + kılavuzlu detay bölümleri);
+betik ikisini de parse edip birleştirir ve kod kümelerini çapraz doğrular.
+Bilinen dizgi hataları (İOB sayfasında bozuk okuma sırası, HGH bölümünde yanlış
+boyut başlığı, `ADY. 1.7` / `KAH.1.` / `(ODH` yazımları) betik içinde belgelidir
+ve tolere edilir.
 
 ## Doğrulama ilkeleri
 
