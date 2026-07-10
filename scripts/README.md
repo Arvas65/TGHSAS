@@ -1,3 +1,27 @@
+# Araçlar
+
+## sorgula.py — standart arama
+
+```
+python3 scripts/sorgula.py "bilgi güvenliği kişisel veri"
+python3 scripts/sorgula.py --rehberlik -n 5 "yangın tatbikat"
+```
+
+Eşleşen ölçütleri standart koduyla listeler; `--rehberlik` uygulama
+maddelerini de döker.
+
+## prosedur.py — prosedür taslağı üretimi
+
+```
+python3 scripts/prosedur.py --kod BYS.2 --baslik "Bilgi Güvenliği Prosedürü" -o taslak.md
+python3 scripts/prosedur.py "mobil uygulama hasta bilgilendirme" -n 3
+```
+
+Seçilen standartlardan, DY.1.1'in zorunlu doküman kimliği alanlarını taşıyan
+ve "Uygulama" bölümü ölçüt rehberliklerinden örülen, her maddesi SAS koduna
+izlenebilir bir Markdown taslak üretir. Sonunda SAS kapsama tablosu (Ek A)
+bulunur. Taslak, kuruma özgü bilgiler doldurulmadan yürürlüğe konmaz.
+
 # Parse ve Doğrulama Araçları
 
 ## parse_sas.py
