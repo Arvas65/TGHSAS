@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TÜSKA Akreditasyon Standartları — Yapılandırılmış Veri Şeması",
+  "description": "PDF'ten parse edilen standart setinin omurgası. Hiyerarşi: set → boyut → bölüm → standart → değerlendirme ölçütü. Her düğümün resmi kodu korunur; uygulamanın verdiği her cevap bu kodlara bağlanır.",
+  "type": "object",
+  "required": ["set", "surum", "kaynak", "boyutlar"],
+  "properties": {
+    "set": {
+      "type": "string",
+      "description": "Standart setinin adı (örn. 'SAS Hastane Seti')"
+    },
+    "surum": {
+      "type": "string",
+      "description": "Yayın sürümü/tarihi (örn. '2026-06')"
+    },
+    "kaynak": {
+      "type": "string",
+      "description": "Kaynak PDF'in data/kaynak/ altındaki dosya adı"
+    },
+    "boyutlar": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["ad", "bolumler"],
+        "properties": {
+          "kod": { "type": "string" },
+          "ad": { "type": "string", "description": "Boyut adı (örn. 'Kurumsal Hizmetler')" },
+          "bolumler": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["kod", "ad", "standartlar"],
+              "properties": {
+                "kod": { "type": "string", "description": "Bölüm kod öneki (örn. 'KKU')" },
+                "ad": { "type": "string", "description": "Bölüm adı (örn. 'Kurumsal Kalite Yönetimi')" },
+                "amac": { "type": "string", "description": "Bölümün amaç metni (varsa)" },
+                "standartlar": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["kod", "metin"],
+                    "properties": {
+                      "kod": { "type": "string", "description": "Resmi standart kodu (örn. 'KKU01')" },
+                      "metin": { "type": "string", "description": "Standart cümlesi" },
+                      "puan": { "type": ["number", "null"], "description": "Puansal değeri (sette varsa)" },
+                      "zorunlu": { "type": ["boolean", "null"], "description": "Zorunlu/çekirdek standart işareti (sette varsa)" },
+                      "olcutler": {
+                        "type": "array",
+                        "description": "Değerlendirme ölçütleri — uygunluk denetiminin atomik birimi",
+                        "items": {
+                          "type": "object",
+                          "required": ["kod", "metin"],
+                          "properties": {
+                            "kod": { "type": "string", "description": "Ölçüt kodu (örn. 'KKU01.01')" },
+                            "metin": { "type": "string" }
+                          }
+                        }
+                      },
+                      "rehberlik": { "type": ["string", "null"], "description": "Standarda ilişkin açıklama/rehberlik metni (sette varsa)" },
+                      "iliskili_dokumanlar": {
+                        "type": "array",
+                        "description": "Bu standardın gerektirdiği doküman türleri (prosedür, talimat, form...) — prosedür üretim motorunun girdisi",
+                        "items": { "type": "string" }
+                      },
+                      "sayfa": { "type": ["integer", "null"], "description": "Kaynak PDF'teki sayfa numarası (izlenebilirlik)" }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
