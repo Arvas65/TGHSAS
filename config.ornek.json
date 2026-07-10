@@ -1,0 +1,27 @@
+{
+  "_aciklama": "Bu dosyayı config.json olarak kopyalayıp bir sağlayıcı seçin. config.json gitignore'dadır; API anahtarınızı ortam değişkeniyle vermeniz önerilir.",
+
+  "_ornek_ollama": {
+    "saglayici": "ollama",
+    "model": "qwen2.5:7b"
+  },
+  "_ornek_huggingface": {
+    "saglayici": "huggingface",
+    "model": "Qwen/Qwen2.5-72B-Instruct",
+    "_not": "HF_TOKEN ortam değişkeni gerekir"
+  },
+  "_ornek_claude": {
+    "saglayici": "anthropic",
+    "model": "claude-opus-4-8",
+    "_not": "ANTHROPIC_API_KEY ortam değişkeni gerekir"
+  },
+  "_ornek_openai_uyumlu": {
+    "saglayici": "openai",
+    "base_url": "https://api.groq.com/openai/v1",
+    "model": "llama-3.3-70b-versatile",
+    "api_key_env": "GROQ_API_KEY"
+  },
+
+  "saglayici": "ollama",
+  "model": "qwen2.5:7b"
+}

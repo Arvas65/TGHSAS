@@ -22,6 +22,38 @@ ve "Uygulama" bölümü ölçüt rehberliklerinden örülen, her maddesi SAS kod
 izlenebilir bir Markdown taslak üretir. Sonunda SAS kapsama tablosu (Ek A)
 bulunur. Taslak, kuruma özgü bilgiler doldurulmadan yürürlüğe konmaz.
 
+## denetle.py — uygunluk denetimi
+
+```
+python3 scripts/denetle.py prosedurum.md --kod BYS.2 -o rapor.md
+python3 scripts/denetle.py prosedurum.md --kod BYS --kod DY.1
+python3 scripts/denetle.py prosedurum.md --kod BYS.2 --kuru   # modelsiz ön kontrol
+```
+
+Kapsamdaki her ölçütü tek tek "bu metinde karşılanıyor mu?" sorusuyla
+değerlendirir; ✅/⚠️/❌ kapsama matrisi ve eksikler için öneri raporu üretir.
+LLM modunda değerlendirmeyi `config.json`'daki model yapar; `--kuru` modu
+yalnız kaba kelime örtüşmesine bakar ve ortak terminoloji kullanan
+metinlerde iyimser sonuç verebilir — denetim yerine geçmez.
+
+## llm.py — model-bağımsız LLM katmanı
+
+Uygulama modele koddan değil `config.json`'dan bağlanır. Kurulum:
+
+```
+cp config.ornek.json config.json    # sonra bir sağlayıcı seç
+```
+
+| Sağlayıcı | Gereksinim |
+|---|---|
+| `ollama` | Yerelde `ollama serve` + indirilmiş bir model (örn. `ollama pull qwen2.5:7b`) |
+| `huggingface` | `HF_TOKEN` ortam değişkeni |
+| `anthropic` | `ANTHROPIC_API_KEY` ortam değişkeni |
+| `openai` | `OPENAI_API_KEY` (veya `base_url` + `api_key_env` ile Groq/Together/vLLM gibi her OpenAI-uyumlu uç) |
+
+Hızlı deneme: `python3 scripts/llm.py "merhaba"` — aktif yapılandırmayı
+gösterir ve modele sorar. Dış bağımlılık yoktur (standart kütüphane).
+
 # Parse ve Doğrulama Araçları
 
 ## parse_sas.py

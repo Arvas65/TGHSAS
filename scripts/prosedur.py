@@ -38,7 +38,8 @@ def find_by_codes(data, kodlar):
     """Kod listesi: 'BYS' (bölümün tümü) veya 'BYS.2' (tek standart)."""
     secim = []
     for kod in kodlar:
-        kod = kod.strip().upper().replace("I", "I")  # kullanıcı girdisi
+        # Türkçe büyük harf: 'iob' → 'İOB' (upper() 'i'yi 'I' yapar, düzelt)
+        kod = kod.strip().replace("i", "İ").upper()
         hit = False
         for b, bl, s in iter_standards(data):
             if s["kod"] == kod or bl["kod"] == kod:
